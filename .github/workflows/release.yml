@@ -13,6 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Check that every project file was uploaded
+        run: |
+          missing=0
+          for f in smart_organizer_v2.py smart_organizer_ui.py smart_organizer_lang.py \
+                   packaging/make_icons.py packaging/smart_organizer.spec packaging/installer.iss \
+                   packaging/build_windows.bat packaging/build_macos.sh packaging/build_linux.sh \
+                   packaging/make_deb.sh packaging/portable_README.txt; do
+            if [ ! -f "$f" ]; then echo "::error::MISSING FILE in your repository: $f"; missing=1; fi
+          done
+          echo "--- files in packaging/:"; ls -la packaging 2>/dev/null || echo "(no packaging folder at all)"
+          exit $missing
       - name: Tag must match the version inside the code
         run: |
           CODE=$(python3 -c "import re;print(re.search(r'__version__ = \"([^\"]+)\"',open('smart_organizer_v2.py').read()).group(1))")
