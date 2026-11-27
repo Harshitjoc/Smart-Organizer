@@ -8,7 +8,18 @@ on:
 permissions:
   contents: write
 jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag must match the version inside the code
+        run: |
+          CODE=$(python3 -c "import re;print(re.search(r'__version__ = \"([^\"]+)\"',open('smart_organizer_v2.py').read()).group(1))")
+          TAG="${GITHUB_REF_NAME#v}"
+          echo "code=$CODE tag=$TAG"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$CODE" != "$TAG" ]; then echo "::error::Tag v$TAG does not match __version__ $CODE in smart_organizer_v2.py"; exit 1; fi
   windows:
+    needs: check-version
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +41,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: out/* }
   macos:
+    needs: check-version
     strategy:
       matrix:
         include:
@@ -50,6 +62,7 @@ jobs:
           name: macos-${{ matrix.arch }}
           path: out/*
   linux:
+    needs: check-version
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
