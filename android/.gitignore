@@ -1,0 +1,10 @@
+# copied from the repository root before every build (see prepare_engine.py)
+app/src/main/python/smart_organizer_v2.py
+app/src/main/python/smart_organizer_ui.py
+app/src/main/python/smart_organizer_lang.py
+.gradle/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks

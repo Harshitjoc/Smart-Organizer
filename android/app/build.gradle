@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+// Version comes from CI: gradle assembleRelease -PappVersion=2.2.0
+def appVersion = (project.findProperty("appVersion") ?: "2.2.0").toString()
+def vp = appVersion.tokenize('.')
+def appCode = vp[0].toInteger() * 10000 + vp[1].toInteger() * 100 + vp[2].toInteger()
+// A permanent signing key (GitHub secrets) is needed so users can UPDATE the app. Without it the APK is debug-signed.
+def keystorePath = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace 'com.smartorganizer.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.smartorganizer.app"
+        minSdk 24
+        targetSdk 35
+        versionCode appCode
+        versionName appVersion
+        ndk {
+            abiFilters "arm64-v8a"      // all modern phones. (32-bit ARM is not supported by Chaquopy on Python 3.12+)
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.13"
+        pip {
+            // pure-Python only on purpose: Chaquopy installs wheels only. Photo EXIF (Pillow) can be added later.
+            install "mutagen"
+            install "pypdf"
+        }
+    }
+}
