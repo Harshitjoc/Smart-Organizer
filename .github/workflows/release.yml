@@ -19,14 +19,10 @@ jobs:
           for f in smart_organizer_v2.py smart_organizer_ui.py smart_organizer_lang.py \
                    packaging/make_icons.py packaging/smart_organizer.spec packaging/installer.iss \
                    packaging/build_windows.bat packaging/build_macos.sh packaging/build_linux.sh \
-<<<<<<< HEAD
                    packaging/make_deb.sh packaging/portable_README.txt \
                    android/build.gradle android/settings.gradle android/prepare_engine.py android/app/build.gradle \
                    android/app/src/main/AndroidManifest.xml android/app/src/main/java/com/smartorganizer/app/MainActivity.java \
                    android/app/src/main/python/android_entry.py; do
-=======
-                   packaging/make_deb.sh packaging/portable_README.txt; do
->>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
             if [ ! -f "$f" ]; then echo "::error::MISSING FILE in your repository: $f"; missing=1; fi
           done
           echo "--- files in packaging/:"; ls -la packaging 2>/dev/null || echo "(no packaging folder at all)"
@@ -107,7 +103,6 @@ jobs:
           name: linux
           path: out/*
 
-<<<<<<< HEAD
   android:
     needs: check-version
     continue-on-error: true
@@ -160,10 +155,6 @@ jobs:
 
   release:
     needs: [windows, macos, linux, android]
-=======
-  release:
-    needs: [windows, macos, linux]
->>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
     # publish as soon as Windows succeeded, even if macOS / Linux had problems
     if: ${{ always() && startsWith(github.ref, 'refs/tags/') && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
