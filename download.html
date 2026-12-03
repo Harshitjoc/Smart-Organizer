@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Download Smart Organizer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f4f5fb;
+        --sf: #fff;
+        --sf2: #f0f2fa;
+        --tx: #171a2b;
+        --mu: #667085;
+        --bd: #e4e7f2;
+        --pr: #6366f1;
+        --grad: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #ec4899);
+        --sh: 0 10px 30px rgba(40, 50, 110, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0f1f;
+          --sf: #161a2e;
+          --sf2: #1e2340;
+          --tx: #eceefa;
+          --mu: #98a0c6;
+          --bd: #2a2f52;
+          --sh: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans",
+          sans-serif;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 20px 70px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--grad);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+      }
+      .hero {
+        text-align: center;
+        padding: 46px 10px 26px;
+      }
+      .hero h1 {
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        margin: 0 0 12px;
+      }
+      .hero h1 span {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p {
+        color: var(--mu);
+        max-width: 640px;
+        margin: 0 auto;
+        font-size: 18px;
+      }
+      .chips {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .chip {
+        padding: 6px 14px;
+        border-radius: 99px;
+        background: var(--sf);
+        border: 1px solid var(--bd);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mu);
+      }
+      .card {
+        background: var(--sf);
+        border: 1px solid var(--bd);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: var(--sh);
+      }
+      .main {
+        margin-top: 26px;
+      }
+      .main h2 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+      .main .sub {
+        color: var(--mu);
+        margin: 0 0 18px;
+      }
+      .opts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .opt {
+        border: 1px solid var(--bd);
+        border-radius: 18px;
+        padding: 18px;
+        background: var(--sf2);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .opt.rec {
+        border: 2px solid var(--pr);
+        background: var(--sf);
+      }
+      .opt h3 {
+        margin: 0;
+        font-size: 17px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .opt p {
+        margin: 0;
+        color: var(--mu);
+        font-size: 14px;
+        flex: 1;
+      }
+      .tag {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 99px;
+        background: var(--grad);
+        color: #fff;
+        letter-spacing: 0.04em;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        gap: 8px;
+        align-items: center;
+        padding: 12px 18px;
+        border-radius: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid var(--bd);
+        color: var(--tx);
+        background: var(--sf);
+      }
+      .btn.p {
+        background: var(--grad);
+        color: #fff;
+        border: 0;
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      h2.sec {
+        margin: 38px 0 12px;
+        font-size: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--bd);
+        text-align: start;
+        vertical-align: top;
+      }
+      th {
+        color: var(--mu);
+        font-weight: 700;
+      }
+      td:first-child {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .all {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px;
+      }
+      .all .card {
+        padding: 18px;
+      }
+      .all h3 {
+        margin: 0 0 8px;
+      }
+      .all a {
+        display: block;
+        padding: 7px 0;
+        color: var(--pr);
+        text-decoration: none;
+        font-weight: 600;
+        border-bottom: 1px dashed var(--bd);
+      }
+      .all a small {
+        color: var(--mu);
+        font-weight: 500;
+      }
+      details {
+        margin-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details p {
+        color: var(--mu);
+        margin: 8px 0 0;
+      }
+      footer {
+        margin-top: 36px;
+        color: var(--mu);
+        font-size: 13px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo">✦</div>
+        Smart Organizer
+      </div>
+      <section class="hero">
+        <h1>
+          Tidy any folder in <span>one click</span>.<br />Undo anything,
+          anytime.
+        </h1>
+        <p>
+          A desktop app that sorts your messy folders, keeps related files
+          together and remembers every change. Nothing happens until you say so.
+        </p>
+        <div class="chips">
+          <span class="chip">🔒 100% local</span
+          ><span class="chip">↩ Full undo history</span
+          ><span class="chip">🌐 8 languages</span
+          ><span class="chip">💼 Installer or Portable</span>
+        </div>
+      </section>
+
+      <section class="card main" id="main"></section>
+
+      <h2 class="sec">Installer or Portable - which one?</h2>
+      <div class="card">
+        <table>
+          <tr>
+            <th></th>
+            <th>Installer (Setup)</th>
+            <th>Portable</th>
+          </tr>
+          <tr>
+            <td>Best for</td>
+            <td>Your own computer, everyday use</td>
+            <td>USB drives, office/school PCs, trying it out</td>
+          </tr>
+          <tr>
+            <td>What it does</td>
+            <td>
+              Adds Start Menu / desktop shortcut and an uninstaller. Optional
+              right-click menu entry.
+            </td>
+            <td>
+              Just unpacks into a folder. Nothing is registered on the computer.
+            </td>
+          </tr>
+          <tr>
+            <td>Admin rights</td>
+            <td>Not needed (installs for you only)</td>
+            <td>Never needed</td>
+          </tr>
+          <tr>
+            <td>Your data</td>
+            <td>Kept in your user profile</td>
+            <td>
+              Kept in a <code>SmartOrganizerData</code> folder next to the app
+            </td>
+          </tr>
+          <tr>
+            <td>Extras</td>
+            <td>Optional free offline AI (Ollama) during setup</td>
+            <td>Not available (it would change the PC)</td>
+          </tr>
+        </table>
+        <details>
+          <summary>Windows says "Windows protected your PC"?</summary>
+          <p>
+            New apps without a paid code-signing certificate show this screen.
+            Click <b>More info → Run anyway</b>. You can verify your download
+            with the SHA-256 checksum file below.
+          </p>
+        </details>
+        <details>
+          <summary>macOS says the app cannot be opened?</summary>
+          <p>
+            Right-click the app → <b>Open</b> → <b>Open</b>. This is needed once
+            for apps that are not notarized by Apple.
+          </p>
+        </details>
+      </div>
+
+      <h2 class="sec">All downloads</h2>
+      <div class="all" id="all"></div>
+      <footer>
+        Every download is built automatically from public source code. Verify
+        with
+        <a id="sums" style="color: var(--pr)">SHA256SUMS.txt</a>.<br />Requires
+        Windows 10/11 (64-bit), macOS 12+ or a recent Linux desktop. An Edge /
+        Chrome / Chromium browser engine gives the nicest app window; otherwise
+        your default browser is used.
+      </footer>
+    </div>
+    <script>
+      const REPO = "Harshitjoc/Smart-Organizer"; // <- change to your GitHub  user/repository
+      const base = `https://github.com/${REPO}/releases/latest/download/`;
+      const A = {
+        win: [
+          {
+            t: "Installer",
+            rec: 1,
+            f: "SmartOrganizer-Setup.exe",
+            d: "Recommended. Installs in a minute with shortcuts and an uninstaller. No admin needed. Setup also prepares everything the app needs.",
+            b: "Download for Windows",
+          },
+          {
+            t: "Portable (self-extracting)",
+            f: "SmartOrganizer-Portable-Setup.exe",
+            d: "Pick any folder or USB drive - it unpacks there and leaves nothing on this PC.",
+            b: "Download portable .exe",
+          },
+          {
+            t: "Portable (.zip)",
+            f: "SmartOrganizer-Portable.zip",
+            d: "Same as portable, as a zip file you extract yourself.",
+            b: "Download .zip",
+          },
+        ],
+        mac: [
+          {
+            t: "Disk image (.dmg)",
+            rec: 1,
+            f: "SmartOrganizer-macOS-arm64.dmg",
+            d: "Recommended for Apple Silicon (M1 and newer). Drag to Applications.",
+            b: "Download for Apple Silicon",
+          },
+          {
+            t: "Disk image - Intel",
+            f: "SmartOrganizer-macOS-x64.dmg",
+            d: "For Intel Macs.",
+            b: "Download for Intel",
+          },
+          {
+            t: "Portable (.zip)",
+            f: "SmartOrganizer-macOS-arm64-portable.zip",
+            d: "Runs from any folder, keeps its data beside it.",
+            b: "Download portable",
+          },
+        ],
+        linux: [
+          {
+            t: "Debian / Ubuntu (.deb)",
+            rec: 1,
+            f: "smart-organizer_amd64.deb",
+            d: "Recommended. Installs the app with a menu entry. Double-click or: sudo apt install ./smart-organizer_amd64.deb",
+            b: "Download .deb",
+          },
+          {
+            t: "Portable (.tar.gz)",
+            f: "SmartOrganizer-Linux-portable.tar.gz",
+            d: "Extract anywhere and run SmartOrganizer. Works on most distributions.",
+            b: "Download portable",
+          },
+        ],
+      };
+      const NAMES = { win: "Windows", mac: "macOS", linux: "Linux" };
+      const ua = navigator.userAgent;
+      const os = /Windows/.test(ua)
+        ? "win"
+        : /Mac/.test(ua)
+          ? "mac"
+          : /Linux|X11/.test(ua) && !/Android/.test(ua)
+            ? "linux"
+            : "win";
+      const q = new URLSearchParams(location.search).get("os");
+      const cur = A[q] ? q : os;
+      const card = (o) =>
+        `<div class="opt ${o.rec ? "rec" : ""}"><h3>${o.t} ${o.rec ? '<span class="tag">RECOMMENDED</span>' : ""}</h3><p>${o.d}</p><a class="btn ${o.rec ? "p" : ""}" href="${base}${o.f}">⬇ ${o.b}</a></div>`;
+      document.getElementById("main").innerHTML =
+        `<h2>Download for ${NAMES[cur]}</h2><p class="sub">We detected ${NAMES[cur]}. Choose how you want it:</p><div class="opts">${A[cur].map(card).join("")}</div>`;
+      document.getElementById("all").innerHTML = Object.keys(A)
+        .map(
+          (k) =>
+            `<div class="card"><h3>${NAMES[k]}</h3>${A[k].map((o) => `<a href="${base}${o.f}">${o.t} <small>· ${o.f}</small></a>`).join("")}</div>`,
+        )
+        .join("");
+      document.getElementById("sums").href = base + "SHA256SUMS.txt";
+    </script>
+  </body>
+</html>

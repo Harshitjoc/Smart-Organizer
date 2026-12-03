@@ -23,12 +23,16 @@ Pick your system. These links always give you the **newest** release.
 | 🪟 **Windows 10 / 11** | [**SmartOrganizer-Setup.exe**](../../releases/latest/download/SmartOrganizer-Setup.exe) | [Portable .exe](../../releases/latest/download/SmartOrganizer-Portable-Setup.exe) · [Portable .zip](../../releases/latest/download/SmartOrganizer-Portable.zip) |
 | 🍎 **macOS - Apple Silicon (M1+)** | [**.dmg**](../../releases/latest/download/SmartOrganizer-macOS-arm64.dmg) | [Portable .zip](../../releases/latest/download/SmartOrganizer-macOS-arm64-portable.zip) |
 | 🍎 **macOS - Intel** | [**.dmg**](../../releases/latest/download/SmartOrganizer-macOS-x64.dmg) | [Portable .zip](../../releases/latest/download/SmartOrganizer-macOS-x64-portable.zip) |
+<<<<<<< HEAD
 | 🤖 **Android 7+ (64-bit phones)** | [**SmartOrganizer-Android.apk**](../../releases/latest/download/SmartOrganizer-Android.apk) | - (the APK is the installer) |
+=======
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 | 🐧 **Linux (Debian / Ubuntu)** | [**.deb**](../../releases/latest/download/smart-organizer_amd64.deb) | [Portable .tar.gz](../../releases/latest/download/SmartOrganizer-Linux-portable.tar.gz) |
 
 Not sure which one? Take the **Installer**. Choose **Portable** for USB drives, office/school PCs, or to try it without installing.
 Checksums: [SHA256SUMS.txt](../../releases/latest/download/SHA256SUMS.txt)
 
+<<<<<<< HEAD
 <details><summary><b>Installing on Android</b></summary>
 
 1. Download the APK on your phone and open it. Android asks to allow **"Install unknown apps"** for your browser/file app - allow it.
@@ -36,6 +40,8 @@ Checksums: [SHA256SUMS.txt](../../releases/latest/download/SHA256SUMS.txt)
 3. On first start the app asks for **"All files access"** (Android's permission for file managers). Switch it on, go back, done.
 4. Your undo history and App Trash are kept in `SmartOrganizer/` on your phone's storage (they survive reinstalling). Android blocks access to other apps' private folders (`Android/data`) - that is Android's rule.
 </details>
+=======
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 <details><summary><b>Windows shows "Windows protected your PC"?</b></summary>
 
 New apps without a paid code-signing certificate show this once. Click **More info → Run anyway**.
@@ -52,7 +58,10 @@ Right-click the app → **Open** → **Open** (needed once for apps not notarize
 - 👯 Finds duplicates, empty folders, old installers - **nothing is ever deleted**, it goes to an App Trash
 - ↩ **Full undo / redo history that never expires**, plus restoring single files
 - 🤖 Optional AI suggestions (Claude, OpenAI, Gemini, OpenRouter, Grok, or free local Ollama)
+<<<<<<< HEAD
 - 📱 Also on Android (same engine, touch-friendly screen)
+=======
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 - 🌐 8 languages (English, हिन्दी, Hinglish, বাংলা, Español, Français, العربية, 中文) and you can add more
 - 🔒 100% local. No account, no tracking. **Nothing runs until you click, and every option is off by default.**
 

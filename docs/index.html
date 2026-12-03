@@ -29,7 +29,11 @@ footer{margin-top:36px;color:var(--mu);font-size:13px;text-align:center}
 <div class="brand"><div class="logo">✦</div>Smart Organizer</div>
 <section class="hero"><h1>Tidy any folder in <span>one click</span>.<br>Undo anything, anytime.</h1>
 <p>A desktop app that sorts your messy folders, keeps related files together and remembers every change. Nothing happens until you say so.</p>
+<<<<<<< HEAD
 <div class="chips"><span class="chip">🔒 100% local</span><span class="chip">↩ Full undo history</span><span class="chip">🌐 8 languages</span><span class="chip">💼 Installer or Portable</span><span class="chip">📱 Android too</span></div></section>
+=======
+<div class="chips"><span class="chip">🔒 100% local</span><span class="chip">↩ Full undo history</span><span class="chip">🌐 8 languages</span><span class="chip">💼 Installer or Portable</span></div></section>
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 
 <section class="card main" id="main"></section>
 
@@ -42,7 +46,10 @@ footer{margin-top:36px;color:var(--mu);font-size:13px;text-align:center}
 <tr><td>Your data</td><td>Kept in your user profile</td><td>Kept in a <code>SmartOrganizerData</code> folder next to the app</td></tr>
 <tr><td>Extras</td><td>Optional free offline AI (Ollama) during setup</td><td>Not available (it would change the PC)</td></tr>
 </table>
+<<<<<<< HEAD
 <details><summary>Android says "Install blocked" or "unrecognized developer"?</summary><p>Allow <b>Install unknown apps</b> for the browser you downloaded with, then open the file again. If Play Protect warns, tap <b>Install anyway</b> - the app is distributed here instead of the Play Store.</p></details>
+=======
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 <details><summary>Windows says "Windows protected your PC"?</summary><p>New apps without a paid code-signing certificate show this screen. Click <b>More info → Run anyway</b>. You can verify your download with the SHA-256 checksum file below.</p></details>
 <details><summary>macOS says the app cannot be opened?</summary><p>Right-click the app → <b>Open</b> → <b>Open</b>. This is needed once for apps that are not notarized by Apple.</p></details></div>
 
@@ -61,11 +68,18 @@ const A={
  mac:[{t:"Disk image (.dmg)",rec:1,f:"SmartOrganizer-macOS-arm64.dmg",d:"Recommended for Apple Silicon (M1 and newer). Drag to Applications.",b:"Download for Apple Silicon"},
       {t:"Disk image - Intel",f:"SmartOrganizer-macOS-x64.dmg",d:"For Intel Macs.",b:"Download for Intel"},
       {t:"Portable (.zip)",f:"SmartOrganizer-macOS-arm64-portable.zip",d:"Runs from any folder, keeps its data beside it.",b:"Download portable"}],
+<<<<<<< HEAD
  android:[{t:"Android app (.apk)",rec:1,f:"SmartOrganizer-Android.apk",d:"For Android 7+ (64-bit phones). Open the file after downloading and allow \"Install unknown apps\" for your browser. On first start the app asks for \"All files access\" - that is how it can move your files.",b:"Download APK"}],
  linux:[{t:"Debian / Ubuntu (.deb)",rec:1,f:"smart-organizer_amd64.deb",d:"Recommended. Installs the app with a menu entry. Double-click or: sudo apt install ./smart-organizer_amd64.deb",b:"Download .deb"},
         {t:"Portable (.tar.gz)",f:"SmartOrganizer-Linux-portable.tar.gz",d:"Extract anywhere and run SmartOrganizer. Works on most distributions.",b:"Download portable"}]};
 const NAMES={win:"Windows",mac:"macOS",linux:"Linux",android:"Android"};
 const ua=navigator.userAgent;const os=/Android/.test(ua)?"android":/Windows/.test(ua)?"win":/Mac/.test(ua)?"mac":(/Linux|X11/.test(ua)&&!/Android/.test(ua))?"linux":"win";
+=======
+ linux:[{t:"Debian / Ubuntu (.deb)",rec:1,f:"smart-organizer_amd64.deb",d:"Recommended. Installs the app with a menu entry. Double-click or: sudo apt install ./smart-organizer_amd64.deb",b:"Download .deb"},
+        {t:"Portable (.tar.gz)",f:"SmartOrganizer-Linux-portable.tar.gz",d:"Extract anywhere and run SmartOrganizer. Works on most distributions.",b:"Download portable"}]};
+const NAMES={win:"Windows",mac:"macOS",linux:"Linux"};
+const ua=navigator.userAgent;const os=/Windows/.test(ua)?"win":/Mac/.test(ua)?"mac":(/Linux|X11/.test(ua)&&!/Android/.test(ua))?"linux":"win";
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 const q=new URLSearchParams(location.search).get("os");const cur=A[q]?q:os;
 const card=o=>`<div class="opt ${o.rec?'rec':''}"><h3>${o.t} ${o.rec?'<span class="tag">RECOMMENDED</span>':''}</h3><p>${o.d}</p><a class="btn ${o.rec?'p':''}" href="${base}${o.f}">⬇ ${o.b}</a></div>`;
 document.getElementById("main").innerHTML=`<h2>Download for ${NAMES[cur]}</h2><p class="sub">We detected ${NAMES[cur]}. Choose how you want it:</p><div class="opts">${A[cur].map(card).join("")}</div>`;

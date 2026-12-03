@@ -7,7 +7,10 @@
 | Pillow | photo EXIF | HPND (permissive) |
 | pypdf | reading PDF text | BSD-3-Clause |
 | mutagen | music tags | **GPL-2.0-or-later** |
+<<<<<<< HEAD
 | Chaquopy (Android app only) | Python runtime for Android | MIT |
+=======
+>>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 
 > Note: mutagen is GPL. Shipping it inside the installer means the distributed program as a whole must be offered under
 > GPL-compatible terms (and source made available). If you want a different license, remove mutagen from
