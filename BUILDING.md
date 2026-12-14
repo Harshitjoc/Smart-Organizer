@@ -8,7 +8,6 @@
 
 If the run is red, open it → click the failed job → read the last lines of the log.
 
-<<<<<<< HEAD
 ## Android APK
 Built automatically by the `android` job (Python engine via [Chaquopy](https://chaquo.com/chaquopy/), shown in a WebView). Files: `android/`.
 **One-time: a permanent signing key** (otherwise every APK is debug-signed and users cannot update from one build to the next):
@@ -19,10 +18,9 @@ keytool -genkeypair -v -keystore release.keystore -alias smartorganizer -keyalg 
 ```
 Repo → Settings → Secrets and variables → Actions → add: `ANDROID_KEYSTORE_B64` (the base64 text), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (`smartorganizer`), `ANDROID_KEY_PASSWORD`.
 **Back up `release.keystore` somewhere safe** - if it is lost, users must uninstall the app before they can install a new version.
+See [ANDROID_APK_SIGNING_SETUP.md](ANDROID_APK_SIGNING_SETUP.md) for keystore creation and signature verification.
 Local build: `python android/prepare_engine.py`, then `gradle -p android assembleRelease` (JDK 17, Android SDK, Gradle 8.13, Python 3.13 on PATH).
 
-=======
->>>>>>> 99fa898086ecbf98970e17942057a35749fe7f78
 ## Download page (GitHub Pages)
 Repo → **Settings → Pages** → *Deploy from a branch* → branch `main`, folder `/docs`. The page is `https://USER.github.io/REPO/` and auto-detects your repository.
 
