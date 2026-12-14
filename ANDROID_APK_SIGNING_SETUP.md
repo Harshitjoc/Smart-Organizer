@@ -1,8 +1,8 @@
 # Android APK Signing Setup (Windows + GitHub Actions)
 
-This guide documents how to create an Android signing keystore, store
-its credentials safely in GitHub Actions, and prepare the repository for
-signed APK builds.
+This guide documents how to create an Android signing keystore and store
+its credentials safely in GitHub Actions. The repository's Gradle
+configuration and release workflow already support these credentials.
 
 It is written for the **SmartOrganizer** Android project, using:
 
@@ -12,11 +12,9 @@ It is written for the **SmartOrganizer** Android project, using:
 -   GitHub Actions repository secrets
 -   Release APK output (`.apk`)
 
-> **Important:** Creating the keystore and adding GitHub secrets does
-> not, by itself, sign an APK. The Gradle build configuration and GitHub
-> Actions workflow must also load the keystore and use the signing
-> configuration. That final integration depends on the project's
-> existing Gradle files and workflow.
+> **Important:** If the signing secrets are not configured, the workflow
+> falls back to a debug signing key. That APK can be installed, but a
+> later release signed with a different key cannot update it in place.
 
 ------------------------------------------------------------------------
 
@@ -308,40 +306,31 @@ chat, or untrusted file-sharing service.
 
 ------------------------------------------------------------------------
 
-## 10. Connect the secrets to the GitHub Actions workflow
+## 10. Configure and run the existing GitHub Actions workflow
 
-The repository secrets must be referenced by the workflow and Gradle
-signing configuration. The workflow typically needs to:
+The `Build installers` workflow already decodes `ANDROID_KEYSTORE_B64`
+to a temporary runner file and passes its path and credentials to
+Gradle. The Android Gradle configuration uses that key for the release
+APK. Add the four secrets listed above; no workflow or Gradle source
+changes are needed.
 
-1.  Check out the source code and set up the required JDK/Android build
-    environment.
-2.  Decode `ANDROID_KEYSTORE_B64` into a temporary `.jks` file on the
-    runner.
-3.  Pass the keystore path, alias, and passwords to the Android Gradle
-    signing configuration.
-4.  Run the project's release APK build task.
-5.  Upload the resulting signed APK as a workflow artifact.
+Push a version tag matching `__version__` in `smart_organizer_v2.py` to
+run the release build. The Android job builds the APK and the release
+job attaches it to the GitHub release. If the keystore secret is absent,
+the build uses a debug key instead.
 
-The exact implementation depends on whether the project uses
-`build.gradle` or `build.gradle.kts`, how signing is currently
-configured, and the existing workflow.
-
-**Do not paste secrets directly into YAML or Gradle files.** Reference
-them through GitHub's `${{ secrets.SECRET_NAME }}` expressions in the
-workflow, and pass them to Gradle using the project's established secure
-configuration approach.
-
-At this point, the keystore and GitHub secrets are prepared, but the APK
-is **not confirmed signed** until the workflow and Gradle configuration
-have been updated and a successful build has been verified.
+**Do not paste secrets into YAML, Gradle files, or logs.** Keep the
+keystore and passwords outside the repository and use GitHub Actions
+secrets.
 
 ------------------------------------------------------------------------
 
 ## 11. Verify the resulting APK
 
-After the workflow is configured and a release build succeeds:
+After a release build succeeds:
 
-1.  Download the APK artifact from the completed GitHub Actions run.
+1.  Download `SmartOrganizer-Android.apk` from the GitHub release or
+    the APK artifact from the completed Actions run.
 2.  Verify the APK signature using Android SDK Build Tools' `apksigner`:
 
 ``` powershell

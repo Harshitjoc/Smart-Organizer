@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harshitjoc.github.io/Smart-Organizer/sitemap.xml
